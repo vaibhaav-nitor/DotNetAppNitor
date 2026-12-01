@@ -1,14 +1,14 @@
+# Internal only: the frontend (nginx) pods reach the API through this name.
 apiVersion: v1
 kind: Service
 metadata:
   name: backend-service
 spec:
+  type: ClusterIP
   selector:
     app: backend
   ports:
-    - protocol: TCP
-      port: 81
-      targetPort: 80  
-  type: LoadBalancer
-
-
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http

@@ -5,7 +5,7 @@ metadata:
   labels:
     app: frontend
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: frontend
@@ -14,12 +14,29 @@ spec:
       labels:
         app: frontend
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101           # the "nginx" user of nginx-unprivileged
       containers:
-      - name: frontend
-        image: vaibhavnitor/frontend-23.1:latest
-        ports:
-        - containerPort: 80
-        env:
-        - name: BACKEND_URL
-          value: "http://backend-service:81"  # Backend service URL (adjust the port if needed)
-
+        - name: frontend
+          image: vaibhavnitor/electric-equipment-ui:1.0.0
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            # Where nginx forwards /api requests. Browsers never see this address.
+            - name: BACKEND_URL
+              value: "http://backend-service"
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { cpu: 250m, memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

@@ -7,6 +7,12 @@
 .vscode/
 .env
 .env.*
+!.env.example
 **/appsettings.Development.json
 **/appsettings.Production.json
 **/*.user
+
+# Local SQLite dev database
+*.db
+*.db-shm
+*.db-wal

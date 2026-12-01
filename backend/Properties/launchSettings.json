@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "local": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Database__Provider": "Sqlite",
+        "ConnectionStrings__Database": "Data Source=equipment.db",
+        "jwtConfig__Key": "local-dev-only-signing-key-change-me-0123456789",
+        "Seed__AdminUserName": "admin",
+        "Seed__AdminPassword": "Admin@12345",
+        "Seed__SampleData": "true"
+      }
+    },
+    "managed-db": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
