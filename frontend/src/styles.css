@@ -1,0 +1,54 @@
+/* Bootstrap 5.3 + Bootstrap Icons are loaded from node_modules via angular.json. */
+
+body {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--bs-primary-bg-subtle), var(--bs-body-bg));
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.stat-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--bs-box-shadow);
+}
+
+.stat-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--bs-body-color);
+}
+
+.table > :not(caption) > * > * {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.card {
+  border-color: var(--bs-border-color-translucent);
+}

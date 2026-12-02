@@ -1,0 +1,12 @@
+# Non-secret settings for the API. Anything here can also be set as a plain env var.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  Database__Provider: "SqlServer"
+  Database__AutoMigrate: "true"        # apply EF migrations at start-up (safe with several replicas)
+  jwtConfig__Duration: "60"            # token lifetime in minutes
+  Auth__AllowRegistration: "true"      # set to "false" to stop self sign-up
+  ForwardedHeaders__Enabled: "true"    # the API sits behind the nginx frontend pods

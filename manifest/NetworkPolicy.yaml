@@ -1,3 +1,4 @@
+# Only the frontend (nginx) pods may call the API, on its container port.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -5,15 +6,14 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app: backend  # Targeting backend pods
+      app: backend
+  policyTypes:
+    - Ingress
   ingress:
     - from:
         - podSelector:
             matchLabels:
-              app: frontend  # Allowing traffic from frontend pods
+              app: frontend
       ports:
         - protocol: TCP
-          port: 81  # The port where your backend is listening
-  policyTypes:
-    - Ingress
-
+          port: 8080

@@ -1,12 +1,14 @@
+# The only public entry point. Put an Ingress / TLS in front of it for production.
 apiVersion: v1
 kind: Service
 metadata:
   name: frontend-service
 spec:
+  type: LoadBalancer
   selector:
     app: frontend
   ports:
-    - protocol: TCP
+    - name: http
+      protocol: TCP
       port: 80
-      targetPort: 80
-  type: LoadBalancer
+      targetPort: http

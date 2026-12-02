@@ -5,7 +5,7 @@ metadata:
   labels:
     app: backend
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: backend
@@ -14,18 +14,35 @@ spec:
       labels:
         app: backend
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1654          # the "app" user of the .NET images
       containers:
-      - name: backend
-        image: vaibhavnitor/backend-23.2:latest
-        ports:
-        - containerPort: 81
-        env:
-        - name: ASPNETCORE_ENVIRONMENT
-          value: "Production"
-        - name: ConnectionStrings__Database
-          value: "Server=database-2.cnk0u26aswzz.us-east-1.rds.amazonaws.com,1433;Database=database-2;User Id=admin;Password=vaibhavchavan;"
-        - name: jwtConfig__Key
-          value: "Bhaskarmehtajharkhand"
-        - name: jwtConfig__Duration
-          value: "1"
-
+        - name: backend
+          image: vaibhavnitor/electric-equipment-api:1.0.0
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: backend-config
+            - secretRef:
+                name: backend-secrets
+          # The app waits for the database and applies migrations before it starts listening.
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 5
+            failureThreshold: 36       # up to 3 minutes
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 20
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }   # also checks the database connection
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { cpu: 500m, memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
